@@ -67,6 +67,25 @@ jobs:
         if: steps.browser.outputs.required == 'true'
         run: pnpm run test:e2e
 
+      - name: Package verified extension
+        working-directory: dist
+        env:
+          PACKAGE_REVISION: ${{ github.sha }}
+        run: |
+          archive="../interaction-inspector-${PACKAGE_REVISION}.zip"
+          zip -X "$archive" manifest.json worker.js inspector.js icon-16.png icon-32.png icon-48.png icon-128.png
+          unzip -t "$archive"
+          cd ..
+          sha256sum "interaction-inspector-${PACKAGE_REVISION}.zip" > "interaction-inspector-${PACKAGE_REVISION}.zip.sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: interaction-inspector-package-${{ github.sha }}
+          path: |
+            interaction-inspector-${{ github.sha }}.zip
+            interaction-inspector-${{ github.sha }}.zip.sha256
+          if-no-files-found: error
+          retention-days: 14
+
       - uses: actions/upload-artifact@v4
         if: always() && steps.browser.outputs.required == 'true'
         with:
