@@ -19,7 +19,7 @@ Before handoff, run `pnpm test`, `pnpm run build`, and—when extension behavior
 
 ## GitHub account use
 
-Follow the [Oddmash GitHub account policy](https://github.com/Oddmash/.github/blob/main/docs/github-account-policy.md). Use `arvynoo` for AI-authored commits, issues and PRs with command-scoped authentication and a separate checkout or worktree per session. Only `qtaghdi` gives final approval to and manually merges external contributions.
+Follow the [Oddmash GitHub account policy](https://github.com/Oddmash/.github/blob/main/docs/github-account-policy.md). Use the verified maintainer account `qtaghdi` (ID `135234546`) for authorized commits, issues and PRs, including agent-assisted work, with command-scoped authentication and a separate checkout or worktree per session. Reserve `arvynoo` (ID `264418006`) for explicitly scoped isolated tests. Only `qtaghdi` gives final approval to and manually merges external contributions.
 
 ## Public contribution language
 
