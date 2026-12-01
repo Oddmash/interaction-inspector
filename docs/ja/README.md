@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/interaction-inspector-mark-inverse.svg">
+  <img src="../assets/interaction-inspector-mark.svg" width="96" height="96" alt="">
+</picture>
+
 # Interaction Inspector
 
 [English](../../README.md) · [한국어](../ko/README.md) · **日本語** · [简体中文](../zh-CN/README.md)
