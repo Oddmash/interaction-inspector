@@ -52,10 +52,10 @@ const poll = async (read) => {
 };
 
 test('the production toolbar action opens the inspector using activeTab', { timeout: 30_000 }, async () => {
-  const profile = await mkdtemp(join(tmpdir(), 'inspector-toolbar-'));
   const dist = fileURLToPath(new URL('../dist/', import.meta.url));
   const demo = await readFile(new URL('../demo/index.html', import.meta.url));
   const demoScript = await readFile(new URL('../demo/demo.js', import.meta.url));
+  const profile = await mkdtemp(join(tmpdir(), 'inspector-toolbar-'));
   const site = createServer((request, response) => {
     if (request.url === '/demo/') {
       response.writeHead(200, { 'Content-Type': 'text/html' });
