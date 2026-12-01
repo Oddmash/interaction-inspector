@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -54,7 +54,19 @@ const poll = async (read) => {
 test('the production toolbar action opens the inspector using activeTab', { timeout: 30_000 }, async () => {
   const profile = await mkdtemp(join(tmpdir(), 'inspector-toolbar-'));
   const dist = fileURLToPath(new URL('../dist/', import.meta.url));
-  const site = createServer((_request, response) => {
+  const demo = await readFile(new URL('../demo/index.html', import.meta.url));
+  const demoScript = await readFile(new URL('../demo/demo.js', import.meta.url));
+  const site = createServer((request, response) => {
+    if (request.url === '/demo/') {
+      response.writeHead(200, { 'Content-Type': 'text/html' });
+      response.end(demo);
+      return;
+    }
+    if (request.url === '/demo/demo.js') {
+      response.writeHead(200, { 'Content-Type': 'text/javascript' });
+      response.end(demoScript);
+      return;
+    }
     response.writeHead(200, { 'Content-Type': 'text/html' });
     response.end('<!doctype html><title>Toolbar test</title><button>Example</button>');
   });
@@ -110,6 +122,26 @@ test('the production toolbar action opens the inspector using activeTab', { time
     assert.ok(flatten(root).some((node) => node.nodeValue === 'Interaction Inspector'));
     await send('Extensions.triggerAction', { id, targetId: tab.targetId });
     assert.equal(await count(), 1);
+
+    // Capture the real production action over the synthetic demo at store dimensions.
+    await send('Emulation.setDeviceMetricsOverride', {
+      width: 1280, height: 800, deviceScaleFactor: 1, mobile: false,
+    }, sessionId);
+    await send('Page.navigate', { url: new URL('demo/', url).href }, sessionId);
+    await poll(() => evaluate("document.title === 'Interaction Inspector demo'"));
+    assert.equal(await count(), 0);
+    await send('Extensions.triggerAction', { id, targetId: tab.targetId });
+    await poll(() => count());
+    await poll(async () => {
+      const { root: demoDocument } = await send('DOM.getDocument', { depth: -1, pierce: true }, sessionId);
+      return flatten(demoDocument).some((node) => node.nodeValue === 'No events recorded.');
+    });
+    const { data } = await send('Page.captureScreenshot', { format: 'png', fromSurface: true }, sessionId);
+    const screenshot = Buffer.from(data, 'base64');
+    assert.equal(screenshot.readUInt32BE(16), 1280);
+    assert.equal(screenshot.readUInt32BE(20), 800);
+    await mkdir('test-results/renewal', { recursive: true });
+    await writeFile('test-results/renewal/store-demo-1280x800.png', screenshot);
   } finally {
     if (browser && browser.exitCode === null && browser.signalCode === null && browser.pid) {
       const exited = once(browser, 'exit');
