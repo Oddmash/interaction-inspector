@@ -40,3 +40,7 @@ Write issue and pull request titles, bodies, public review discussions, commit m
 ## Change-aware CI
 
 Documentation-only and repository metadata changes run the shared scope validation without building the extension. Changes to extension code, dependencies, build tooling, or CI run the token, privacy, build and browser checks. The final `verify` check remains present on every pull request; manual CI dispatch runs the complete profile. See [Oddmash CI policy](https://github.com/Oddmash/.github/blob/main/docs/CI-POLICY.md).
+
+## Store candidate packaging
+
+Passing runtime CI uploads `interaction-inspector-package-<revision>` containing a ZIP of the production extension and its SHA-256 checksum. The archive contains the manifest, runtime bundles and declared icons, not the test harness. The browser verification artifact includes the synthetic demo store screenshot. See [Chrome Web Store preparation](docs/chrome-web-store.md) and [privacy](docs/privacy.md). Package artifacts expire after 14 days and do not indicate a published store listing.

@@ -2,6 +2,8 @@
 
 Follow the [Oddmash concurrent work claims](https://github.com/Oddmash/.github/blob/main/AGENTS.md#concurrent-work-claims) and organization collaboration rules before implementation, review, CI retries, or merges.
 
+Follow the [Oddmash review follow-up guidance](https://github.com/Oddmash/.github/blob/main/docs/AI-CODE-REVIEW.md#following-up-on-review-findings) when addressing review comments.
+
 Interaction Inspector is a privacy-sensitive Chrome extension. Preserve its narrow collection model and browser permission boundary before optimizing UI or developer ergonomics.
 
 Treat every localized README as a product introduction, not a repository setup guide. Explain what Interaction Inspector does, who it helps, a concrete debugging use case, its capabilities, privacy model, and scope. Do not put clone, install, local-run, build, test, release, or contributor workflows in a README; keep all development and verification details in `CONTRIBUTING.md`. Keep all four README translations, language links, claims, and visuals synchronized.
@@ -15,11 +17,13 @@ Treat every localized README as a product introduction, not a repository setup g
 
 Before handoff, run `pnpm test`, `pnpm run build`, and—when extension behavior or UI changes—`pnpm run test:e2e`. Explain any permission, captured-field, or privacy-boundary change explicitly.
 
+## GitHub account use
+
+Follow the [Oddmash GitHub account policy](https://github.com/Oddmash/.github/blob/main/docs/github-account-policy.md). Use the verified maintainer account `qtaghdi` (ID `135234546`) for authorized commits, issues and PRs, including agent-assisted work, with command-scoped authentication and a separate checkout or worktree per session. Reserve `arvynoo` (ID `264418006`) for explicitly scoped isolated tests. Only `qtaghdi` gives final approval to and manually merges external contributions.
+
 ## Public contribution language
 
 Write issue and pull request titles, bodies, public review discussions, commit messages, and changelog entries in English. Use the shared English issue and PR templates from [Oddmash](https://github.com/Oddmash/.github/blob/main/CONTRIBUTING.md). Preserve existing product documentation localization and provide translation help when needed.
-
-Follow the [Oddmash review follow-up guidance](https://github.com/Oddmash/.github/blob/main/docs/AI-CODE-REVIEW.md#following-up-on-review-findings) when addressing review comments.
 
 ## Agent contribution attribution
 
