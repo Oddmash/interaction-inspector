@@ -38,4 +38,4 @@ Interaction Inspector 是一款 Chrome 扩展，用于理解从用户操作到�
 
 检查器只覆盖顶层文档。iframe、封闭的 Shadow DOM、Chrome 内部页面和 Chrome 网上应用店不在范围内。它刻意保持专注，用来解释一次交互，而不是成为持续分析或录制系统。
 
-[贡献指南](../../CONTRIBUTING.md) · [MIT License](../../LICENSE)
+[贡献指南](../../CONTRIBUTING.md) · [MIT License](../../LICENSE) · [品牌资源](../assets/brand.md)

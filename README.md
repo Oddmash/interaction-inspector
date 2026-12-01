@@ -38,4 +38,4 @@ It records event types, not keyboard keys or codes. It does not read input value
 
 The inspector covers the top-level document. Iframes, closed shadow roots, Chrome internal pages, and the Chrome Web Store are outside its inspection boundary. The project is intentionally narrow: it helps explain a single interaction without becoming a persistent analytics or recording system.
 
-[Contributor guide](CONTRIBUTING.md) · [MIT License](LICENSE)
+[Contributor guide](CONTRIBUTING.md) · [MIT License](LICENSE) · [Brand assets](docs/assets/brand.md)

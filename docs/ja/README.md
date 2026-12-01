@@ -38,4 +38,4 @@ Interaction Inspector は、ユーザー操作から UI の変化までに何が
 
 トップレベル文書を対象とします。iframe、閉じた Shadow DOM、Chrome 内部ページ、Chrome ウェブストアは対象外です。永続的な分析や録画ではなく、一つのインタラクションを説明することに集中しています。
 
-[コントリビューターガイド](../../CONTRIBUTING.md) · [MIT License](../../LICENSE)
+[コントリビューターガイド](../../CONTRIBUTING.md) · [MIT License](../../LICENSE) · [ブランドアセット](../assets/brand.md)
