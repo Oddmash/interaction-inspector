@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/interaction-inspector-mark-inverse.svg">
+  <img src="../assets/interaction-inspector-mark.svg" width="96" height="96" alt="">
+</picture>
+
 # Interaction Inspector
 
 [English](../../README.md) · [한국어](../ko/README.md) · **日本語** · [简体中文](../zh-CN/README.md)
@@ -33,4 +38,4 @@ Interaction Inspector は、ユーザー操作から UI の変化までに何が
 
 トップレベル文書を対象とします。iframe、閉じた Shadow DOM、Chrome 内部ページ、Chrome ウェブストアは対象外です。永続的な分析や録画ではなく、一つのインタラクションを説明することに集中しています。
 
-[コントリビューターガイド](../../CONTRIBUTING.md) · [MIT License](../../LICENSE)
+[コントリビューターガイド](../../CONTRIBUTING.md) · [MIT License](../../LICENSE) · [ブランドアセット](../assets/brand.md)

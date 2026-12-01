@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/interaction-inspector-mark-inverse.svg">
+  <img src="../assets/interaction-inspector-mark.svg" width="96" height="96" alt="">
+</picture>
+
 # Interaction Inspector
 
 [English](../../README.md) · **한국어** · [日本語](../ja/README.md) · [简体中文](../zh-CN/README.md)
@@ -33,4 +38,4 @@ Interaction Inspector는 사용자 조작과 화면 변화 사이에서 어떤 �
 
 최상위 문서를 검사합니다. iframe, 닫힌 섀도 루트, Chrome 내부 페이지, Chrome 웹 스토어는 검사 범위 밖입니다. 지속적인 분석이나 녹화 시스템이 아니라 하나의 상호작용을 설명하는 데 집중합니다.
 
-[기여 안내](../../CONTRIBUTING.md) · [MIT 라이선스](../../LICENSE)
+[기여 안내](../../CONTRIBUTING.md) · [MIT 라이선스](../../LICENSE) · [브랜드 에셋](../assets/brand.md)
